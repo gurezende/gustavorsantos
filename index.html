@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gustavo Rezende dos Santos — Cientista &amp; Analista de Dados</title>
+  <meta name="description" content="Portfólio de Ciência de Dados, Engenharia em Lakehouse, Otimização de Preços e Sistemas RAG com LangGraph, PySpark e Python." />
+
+  <!-- Google Fonts: Outfit (headings), Source Sans 3 (body), JetBrains Mono (technical tags/code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-base: #0a0c10;
+      --bg-surface: #11151c;
+      --bg-surface-elevated: #161b24;
+      --bg-glass: rgba(10, 12, 16, 0.78);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #f1f5f9;
+      --text-secondary: #9aa5b4;
+      --text-muted: #6b7685;
+
+      /* Single subtle accent palette: cyan / teal */
+      --accent: #22d3ee;
+      --accent-soft: rgba(34, 211, 238, 0.11);
+      --accent-border: rgba(34, 211, 238, 0.36);
+      --accent-glow: rgba(34, 211, 238, 0.18);
+
+      /* Language visual accents (used subtly per card) */
+      --lang-python: #38bdf8;
+      --lang-notebook: #f59e0b;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --container-max: 1120px;
+      --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    /* Subtle ambient background glow (no generic purple gradients) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 45% at 50% -8%, rgba(34, 211, 238, 0.09), transparent 70%),
+        radial-gradient(circle at 85% 30%, rgba(14, 165, 233, 0.05), transparent 45%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background-color var(--transition), border-color var(--transition), backdrop-filter var(--transition);
+    }
+
+    .navbar.is-scrolled {
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .brand {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text-primary);
+    }
+
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 68px;
+      left: 0;
+      right: 0;
+      z-index: 99;
+      background: rgba(13, 17, 23, 0.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 20px 24px 24px;
+    }
+
+    .mobile-menu.is-open {
+      display: block;
+    }
+
+    .mobile-menu ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 6px 0;
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+    }
+
+    .mobile-menu a:hover {
+      color: var(--accent);
+    }
+
+    /* Typography & Section Rhythm */
+    h1, h2, h3 {
+      font-family: 'Outfit', sans-serif;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--text-primary);
+    }
+
+    section {
+      padding: 92px 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      margin-bottom: 44px;
+      max-width: 680px;
+    }
+
+    .section-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      border-top: none;
+      padding-top: 142px;
+      padding-bottom: 104px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-role {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 5.2vw, 3.75rem);
+      font-weight: 700;
+      margin-bottom: 18px;
+      line-height: 1.08;
+    }
+
+    .hero-summary {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      max-width: 620px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      font-size: 0.98rem;
+      border: 1px solid transparent;
+      transition: transform var(--transition), background-color var(--transition), border-color var(--transition), box-shadow var(--transition), color var(--transition);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #061014;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: #38dcf5;
+      box-shadow: 0 8px 24px -6px rgba(34, 211, 238, 0.45);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-border);
+      background: var(--bg-surface-elevated);
+    }
+
+    /* Architectural visual panel (pure inline SVG + CSS, no external images) */
+    .hero-visual {
+      background: linear-gradient(180deg, var(--bg-surface-elevated) 0%, var(--bg-surface) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 80% 15%, rgba(34, 211, 238, 0.1), transparent 55%);
+    }
+
+    .visual-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .visual-caption span:last-child {
+      color: var(--accent);
+    }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .about-copy p {
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      font-size: 1.05rem;
+    }
+
+    .about-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .skills-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .skill-group-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    .badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .badge:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .badge-accent {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Projects Section */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .project-card {
+      --card-lang-color: var(--lang-python);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+    }
+
+    .project-card[data-lang="jupyter"] {
+      --card-lang-color: var(--lang-notebook);
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--card-lang-color);
+      opacity: 0.55;
+      transition: opacity var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-surface-elevated);
+      border-color: rgba(34, 211, 238, 0.32);
+      box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(34, 211, 238, 0.12);
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    .project-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .lang-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .lang-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--card-lang-color);
+    }
+
+    .project-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .project-desc {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      line-height: 1.62;
+    }
+
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .stack-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 4px 9px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--accent);
+      transition: gap var(--transition), color var(--transition);
+    }
+
+    .project-link:hover {
+      gap: 10px;
+      color: #67e8f9;
+    }
+
+    .project-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Experience Timeline */
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding-left: 26px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      bottom: 8px;
+      left: 6px;
+      width: 1px;
+      background: var(--border-strong);
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px 26px;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .timeline-item:hover {
+      border-color: var(--accent-border);
+      background: var(--bg-surface-elevated);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -25px;
+      top: 28px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--bg-base);
+      border: 2px solid var(--accent);
+    }
+
+    .timeline-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px 16px;
+      margin-bottom: 10px;
+    }
+
+    .timeline-role {
+      font-size: 1.18rem;
+      font-weight: 600;
+    }
+
+    .timeline-company {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .timeline-period {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .timeline-desc {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    /* Contact / Footer */
+    .contact-box {
+      background: linear-gradient(180deg, var(--bg-surface-elevated) 0%, var(--bg-surface) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 40px 32px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer {
+      padding: 32px 0 44px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-note {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .nav-toggle,
+      .mobile-menu {
+        display: none !important;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.2fr 0.85fr;
+      }
+
+      .about-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-box {
+        grid-template-columns: 1.3fr auto;
+        padding: 48px 44px;
+      }
+    }
+
+    @media (min-width: 1080px) {
+      .projects-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .btn,
+      .project-card,
+      .timeline-item,
+      .navbar {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fixed Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#topo" class="brand" aria-label="Início do portfólio">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Gustavo Rezende</span>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="#sobre">Sobre Mim</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#experiencia">Experiência</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+        aria-label="Abrir menu de navegação"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#sobre" class="mobile-link">Sobre Mim</a></li>
+      <li><a href="#projetos" class="mobile-link">Projetos</a></li>
+      <li><a href="#experiencia" class="mobile-link">Experiência</a></li>
+      <li><a href="#contato" class="mobile-link">Contato</a></li>
+    </ul>
+  </div>
+
+  <main id="topo">
+    <!-- 1. Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-role">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+            Cientista de Dados &amp; Analista de Dados
+          </span>
+
+          <h1 class="hero-title">Gustavo Rezende dos Santos</h1>
+
+          <p class="hero-summary">
+            Atuo na interseção entre modelagem estatística, engenharia de dados em Lakehouse e aplicações de IA com agentes e RAG. Transformo dados brutos e problemas analíticos complexos em decisões mensuráveis, pipelines confiáveis e soluções aplicadas.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projetos" class="btn btn-primary">
+              Ver Projetos
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+
+            <a href="#contato" class="btn btn-secondary" data-linkedin-link target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17.34V10.67H6.12V17.34H8.34ZM7.23 9.75C8 9.75 8.54 9.24 8.54 8.61C8.53 7.97 8 7.47 7.25 7.47C6.5 7.47 6 7.97 6 8.61C6 9.24 6.48 9.75 7.21 9.75H7.23ZM18 17.34V13.56C18 11.53 16.92 10.59 15.48 10.59C14.32 10.59 13.8 11.23 13.51 11.68V10.67H11.3C11.33 11.28 11.3 17.34 11.3 17.34H13.51V13.62C13.51 13.42 13.53 13.22 13.59 13.08C13.75 12.68 14.11 12.27 14.72 12.27C15.51 12.27 15.83 12.87 15.83 13.75V17.34H18Z" />
+              </svg>
+              LinkedIn
+            </a>
+
+            <a href="https://github.com/gurezende" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+              </svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+
+        <!-- Inline SVG Architecture Diagram -->
+        <aside class="hero-visual" aria-label="Arquitetura técnica de dados e agentes">
+          <svg viewBox="0 0 420 270" width="100%" height="auto" role="img" aria-label="Fluxo de ingestão, modelagem estatística, RAG e entrega analítica">
+            <defs>
+              <pattern id="gridDots" width="20" height="20" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.08)" />
+              </pattern>
+            </defs>
+
+            <rect width="420" height="270" rx="12" fill="url(#gridDots)" />
+
+            <!-- Connecting lines -->
+            <path d="M 118 68 L 165 68 L 165 132 L 210 132" fill="none" stroke="rgba(34,211,238,0.45)" stroke-width="1.5" stroke-dasharray="4 4" />
+            <path d="M 118 198 L 165 198 L 165 132 L 210 132" fill="none" stroke="rgba(34,211,238,0.45)" stroke-width="1.5" stroke-dasharray="4 4" />
+            <path d="M 308 132 L 336 132 L 336 74 L 352 74" fill="none" stroke="rgba(34,211,238,0.55)" stroke-width="1.5" />
+            <path d="M 308 132 L 336 132 L 336 196 L 352 196" fill="none" stroke="rgba(34,211,238,0.55)" stroke-width="1.5" />
+
+            <!-- Node 1: ETL / Lakehouse -->
+            <rect x="18" y="40" width="100" height="56" rx="8" fill="#161d28" stroke="rgba(255,255,255,0.14)" />
+            <text x="68" y="64" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500">LAKEHOUSE ETL</text>
+            <text x="68" y="81" text-anchor="middle" fill="#cbd5e1" font-family="Source Sans 3, sans-serif" font-size="12">PySpark · Delta</text>
+
+            <!-- Node 2: Statistical & ML -->
+            <rect x="18" y="170" width="100" height="56" rx="8" fill="#161d28" stroke="rgba(255,255,255,0.14)" />
+            <text x="68" y="194" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500">ESTATÍSTICA &amp; ML</text>
+            <text x="68" y="211" text-anchor="middle" fill="#cbd5e1" font-family="Source Sans 3, sans-serif" font-size="12">GAM · NLP · Tuning</text>
+
+            <!-- Center Hub: Agentic RAG -->
+            <rect x="202" y="96" width="114" height="72" rx="10" fill="#11222b" stroke="rgba(34,211,238,0.55)" stroke-width="1.5" />
+            <text x="259" y="124" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="500">LANGGRAPH &amp; RAG</text>
+            <text x="259" y="143" text-anchor="middle" fill="#f1f5f9" font-family="Source Sans 3, sans-serif" font-size="12.5" font-weight="600">Self-Healing &amp; Tools</text>
+            <text x="259" y="159" text-anchor="middle" fill="#9aa5b4" font-family="Source Sans 3, sans-serif" font-size="11">Qdrant · FAISS · LLM</text>
+
+            <!-- Output Top: Optimization -->
+            <rect x="334" y="48" width="72" height="52" rx="8" fill="#161d28" stroke="rgba(255,255,255,0.14)" />
+            <text x="370" y="71" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="9.5">DECISÃO</text>
+            <text x="370" y="86" text-anchor="middle" fill="#cbd5e1" font-family="Source Sans 3, sans-serif" font-size="11">Elasticidade</text>
+
+            <!-- Output Bottom: Apps -->
+            <rect x="334" y="170" width="72" height="52" rx="8" fill="#161d28" stroke="rgba(255,255,255,0.14)" />
+            <text x="370" y="193" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="9.5">APLICAÇÕES</text>
+            <text x="370" y="208" text-anchor="middle" fill="#cbd5e1" font-family="Source Sans 3, sans-serif" font-size="11">Streamlit UI</text>
+          </svg>
+
+          <div class="visual-caption">
+            <span>7 repositórios em destaque</span>
+            <span>Python · SQL · LangGraph</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. Sobre Mim -->
+    <section id="sobre" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Sobre Mim</span>
+          <h2 class="section-title">Rigidez estatística aplicada a sistemas e produtos de dados</h2>
+          <p class="section-subtitle">
+            Combinando análise quantitativa, modelagem preditiva e engenharia de dados para entregar respostas auditáveis e escaláveis.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>
+              Como Cientista e Analista de Dados, foco em construir soluções práticas que unem fundamentos estatísticos claros, pipelines de dados estruturados e aplicações interativas de Inteligência Artificial. Meu trabalho abrange desde a modelagem de elasticidade de preço e diagnóstico de modelos supervisionados até arquiteturas RAG com avaliação automática e correção de falhas de recuperação.
+            </p>
+            <p>
+              Nos projetos deste portfólio, priorizo código reprodutível, explicabilidade e integração próxima com a regra de negócio — seja estruturando tabelas Delta no Databricks Unity Catalog, aplicando modelos aditivos generalizados (GAM) para maximização de receita ou orquestrando fluxos em grafo com LangGraph.
+            </p>
+          </div>
+
+          <div class="skills-panel">
+            <div>
+              <h3 class="skill-group-title">Linguagens, Dados &amp; Lakehouse</h3>
+              <div class="badge-list">
+                <span class="badge badge-accent">Python</span>
+                <span class="badge badge-accent">SQL</span>
+                <span class="badge">PySpark</span>
+                <span class="badge">Databricks &amp; Unity Catalog</span>
+                <span class="badge">Delta Lake</span>
+                <span class="badge">pandas &amp; NumPy</span>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="skill-group-title">Estatística, Machine Learning &amp; NLP</h3>
+              <div class="badge-list">
+                <span class="badge">SciPy Stats</span>
+                <span class="badge">PyGAM</span>
+                <span class="badge">Statsmodels (OLS)</span>
+                <span class="badge">scikit-learn</span>
+                <span class="badge">scikit-optimize</span>
+                <span class="badge">Hugging Face Transformers</span>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="skill-group-title">Agentes LLM, RAG &amp; Entrega</h3>
+              <div class="badge-list">
+                <span class="badge">LangGraph</span>
+                <span class="badge">LangChain</span>
+                <span class="badge">Qdrant &amp; FAISS</span>
+                <span class="badge">OpenAI &amp; Gemini APIs</span>
+                <span class="badge">Streamlit</span>
+                <span class="badge">uv &amp; Git</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Projetos -->
+    <section id="projetos" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Projetos</span>
+          <h2 class="section-title">Repositórios selecionados no GitHub</h2>
+          <p class="section-subtitle">
+            Soluções em agentes estatísticos, recuperação aumentada por geração (RAG), engenharia em Lakehouse, NLP e otimização de preços.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- 1. AI-Statistical-Advisor -->
+          <article class="project-card" data-lang="python">
+            <div>
+              <div class="project-top">
+                <span class="project-meta">01 / Estatística &amp; Agentes</span>
+                <span class="lang-indicator">
+                  <span class="lang-dot" aria-hidden="true"></span>
+                  Python
+                </span>
+              </div>
+              <h3 class="project-title">AI Statistical Advisor</h3>
+              <p class="project-desc">
+                Agente de IA com LangGraph e RAG sobre documentação do <code>scipy.stats</code> que interpreta perguntas em linguagem natural, faz perguntas de esclarecimento quando necessário, recomenda o teste estatístico adequado e gera código Python pronto para uso.
+              </p>
+            </div>
+            <div>
+              <div class="project-stack" style="margin-bottom: 18px;">
+                <span class="stack-pill">LangGraph</span>
+                <span class="stack-pill">LangChain</span>
+                <span class="stack-pill">ChromaDB</span>
+                <span class="stack-pill">SciPy</span>
+                <span class="stack-pill">Streamlit</span>
+              </div>
+              <div class="project-footer">
+                <a href="https://github.com/gurezende/AI-Statistical-Advisor" class="project-link" target="_blank" rel="noopener noreferrer">
+                  Ver repositório
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17L17 7M17 7H7M17 7V17" />
+                  </svg>
+                </a>
+                <span class="project-meta">22 ★</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. SelfHealingRAG -->
+          <article class="project-card" data-lang="python">
+            <div>
+              <div class="project-top">
+                <span class="project-meta">02 / RAG Autocorretivo</span>
+                <span class="lang-indicator">
+                  <span class="lang-dot" aria-hidden="true"></span>
+                  Python
+                </span>
+              </div>
+              <h3 class="project-title">Self-Healing RAG Agent</h3>
+              <p class="project-desc">
+                Sistema RAG agentic com LangGraph e Qdrant que avalia fidelidade e relevância via LLM-as-a-Judge, diagnostica falhas como documentos irrelevantes ou contexto insuficiente e ajusta dinamicamente o orçamento de busca e reranking antes de encerrar.
+              </p>
+            </div>
+            <div>
+              <div class="project-stack" style="margin-bottom: 18px;">
+                <span class="stack-pill">LangGraph</span>
+                <span class="stack-pill">Qdrant</span>
+                <span class="stack-pill">FastEmbed</span>
+                <span class="stack-pill">Cross-Encoder</span>
+                <span class="stack-pill">Streamlit</span>
+              </div>
+              <div class="project-footer">
+                <a href="https://github.com/gurezende/SelfHealingRAG" class="project-link" target="_blank" rel="noopener noreferrer">
+                  Ver repositório
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17L17 7M17 7H7M17 7V17" />
+                  </svg>
+                </a>
+                <span class="project-meta">9 ★</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Databricks-Weather-Pipeline -->
+          <article class="project-card" data-lang="jupyter">
+            <div>
+              <div class="project-top">
+                <span class="project-meta">03 / Engenharia Lakehouse</span>
+                <span class="lang-indicator">
+                  <span class="lang-dot" aria-hidden="true"></span>
+                  Jupyter Notebook
+                </span>
+              </div>
+              <h3 class="project-title">Databricks Weather &amp; AI ETL Pipeline</h3>
+              <p class="project-desc">
+                Pipeline ETL automatizado no Databricks que coleta dados meteorológicos via API, converte fusos horários, gera recomendações de vestuário com LLM e persiste dados brutos e enriquecidos em volumes e tabelas Delta no Unity Catalog.
+              </p>
+            </div>
+            <div>
+              <div class="project-stack" style="margin-bottom: 18px;">
+                <span class="stack-pill">Databricks</span>
+                <span class="stack-pill">PySpark</span>
+                <span class="stack-pill">SQL &amp; Delta</span>
+                <span class="stack-pill">Unity Catalog</span>
+                <span class="stack-pill">OpenAI API</span>
+              </div>
+              <div class="project-footer">
+                <a href="https://github.com/gurezende/Databricks-Weather-Pipeline" class="project-link" target="_blank" rel="noopener noreferrer">
+                  Ver repositório
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17L17 7M17 7H7M17 7V17" />
+                  </svg>
+                </a>
+                <span class="project-meta">3 ★</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Resume-Sentiment-Analysis -->
+          <article class="project-card" data-lang="jupyter">
+            <div>
+              <div class="project-top">
+                <span class="project-meta">04 / NLP &amp; Transformers</span>
+                <span class="lang-indicator">
+                  <span class="lang-dot" aria-hidden="true"></span>
+                  Jupyter / Python
+                </span>
+              </div>
+              <h3 class="project-title">Resumé Sentiment &amp; Tone Analyzer</h3>
+              <p class="project-desc">
+                Aplicação interativa em Streamlit que fragmenta currículos longos com sobreposição contextual e combina análise de sentimento e classificação zero-shot para avaliar tom e nível de senioridade percebido na escrita.
+              </p>
+            </div>
+            <div>
+              <div class="project-stack" style="margin-bottom: 18px;">
+                <span class="stack-pill">Transformers</span>
+                <span class="stack-pill">BART Zero-Shot</span>
+                <span class="stack-pill">LangChain</span>
+                <span class="stack-pill">PyTorch</span>
+                <span class="stack-pill">Streamlit</span>
+              </div>
+              <div class="project-footer">
+                <a href="https://github.com/gurezende/Resume-Sentiment-Analysis" class="project-link" target="_blank" rel="noopener noreferrer">
+                  Ver repositório
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17L17 7M17 7H7M17 7V17" />
+                  </svg>
+                </a>
+                <span class="project-meta">1 ★</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. ML-Tuning-Assistant -->
+          <article class="project-card" data-lang="python">
+            <div>
+              <div class="project-top">
+                <span class="project-meta">05 / Otimização de ML</span>
+                <span class="lang-indicator">
+                  <span class="lang-dot" aria-hidden="true"></span>
+                  Python
+                </span>
+              </div>
+              <h3 class="project-title">ML Model Tuning Assistant</h3>
+              <p class="project-desc">
+                Assistente com LangGraph e Streamlit que direciona fluxos de diagnóstico para problemas de classificação ou regressão e recomenda próximos passos práticos de ajuste de modelos com base nas métricas informadas.
+              </p>
+            </div>
+            <div>
+              <div class="project-stack" style="margin-bottom: 18px;">
+                <span class="stack-pill">LangGraph</span>
+                <span class="stack-pill">scikit-learn</span>
+                <span class="stack-pill">feature-engine</span>
+                <span class="stack-pill">Gemini API</span>
+                <span class="stack-pill">Streamlit</span>
+              </div>
+              <div class="project-footer">
+                <a href="https://github.com/gurezende/ML-Tuning-Assistant" class="project-link" target="_blank" rel="noopener noreferrer">
+                  Ver repositório
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17L17 7M17 7H7M17 7V17" />
+                  </svg>
+                </a>
+                <span class="project-meta">7 ★</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Price_Optimization -->
+          <article class="project-card" data-lang="python">
+            <div>
+              <div class="project-top">
+                <span class="project-meta">06 / Econometria &amp; Preços</span>
+                <span class="lang-indicator">
+                  <span class="lang-dot" aria-hidden="true"></span>
+                  Python
+                </span>
+              </div>
+              <h3 class="project-title">Price Optimization &amp; Elasticity</h3>
+              <p class="project-desc">
+                Modelagem de elasticidade-preço da demanda e impacto de descontos com OLS e Generalized Additive Models (PyGAM) para identificar pontos de preço que maximizam a receita com bandas de confiança de 95%.
+              </p>
+            </div>
+            <div>
+              <div class="project-stack" style="margin-bottom: 18px;">
+                <span class="stack-pill">PyGAM</span>
+                <span class="stack-pill">Statsmodels</span>
+                <span class="stack-pill">pandas</span>
+                <span class="stack-pill">SciPy</span>
+                <span class="stack-pill">Plotly</span>
+              </div>
+              <div class="project-footer">
+                <a href="https://github.com/gurezende/Price_Optimization" class="project-link" target="_blank" rel="noopener noreferrer">
+                  Ver repositório
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17L17 7M17 7H7M17 7V17" />
+                  </svg>
+                </a>
+                <span class="project-meta">4 ★</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. Basic-Rag -->
+          <article class="project-card" data-lang="python">
+            <div>
+              <div class="project-top">
+                <span class="project-meta">07 / Busca Semântica &amp; PDF</span>
+                <span class="lang-indicator">
+                  <span class="lang-dot" aria-hidden="true"></span>
+                  Python
+                </span>
+              </div>
+              <h3 class="project-title">LLM PDF Reader with RAG</h3>
+              <p class="project-desc">
+                Aplicação em Streamlit que ingere documentos PDF, divide o texto em chunks, indexa embeddings em um índice vetorial FAISS e responde perguntas fundamentadas no conteúdo recuperado.
+              </p>
+            </div>
+            <div>
+              <div class="project-stack" style="margin-bottom: 18px;">
+                <span class="stack-pill">LangChain</span>
+                <span class="stack-pill">FAISS</span>
+                <span class="stack-pill">OpenAI Embeddings</span>
+                <span class="stack-pill">pypdf</span>
+                <span class="stack-pill">Streamlit</span>
+              </div>
+              <div class="project-footer">
+                <a href="https://github.com/gurezende/Basic-Rag" class="project-link" target="_blank" rel="noopener noreferrer">
+                  Ver repositório
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17L17 7M17 7H7M17 7V17" />
+                  </svg>
+                </a>
+                <span class="project-meta">26 ★</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Experiência Profissional -->
+    <section id="experiencia" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Experiência Profissional</span>
+          <h2 class="section-title">Trajetória em dados, modelagem e analytics</h2>
+          <p class="section-subtitle">
+            Estrutura pronta para refletir suas posições do LinkedIn — atualize os campos marcados com colchetes antes de publicar.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-role">[Cargo Atual — Cientista de Dados / Analista de Dados]</h3>
+                <span class="timeline-company">[Nome da Empresa Atual]</span>
+              </div>
+              <span class="timeline-period">[Mês/Ano Início] – Atual</span>
+            </div>
+            <p class="timeline-desc">
+              Desenvolvimento de análises estatísticas, modelos preditivos ou de otimização e pipelines de dados voltados à tomada de decisão. Substitua este texto pelos principais marcos e impactos extraídos do seu perfil no LinkedIn.
+            </p>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-role">[Cargo Anterior — Analista de Dados / Analytics]</h3>
+                <span class="timeline-company">[Nome da Empresa Anterior]</span>
+              </div>
+              <span class="timeline-period">[Mês/Ano Início] – [Mês/Ano Fim]</span>
+            </div>
+            <p class="timeline-desc">
+              Extração, limpeza e modelagem de grandes volumes de dados, automação de rotinas analíticas e construção de indicadores para áreas de negócio. Adapte conforme a descrição do seu LinkedIn.
+            </p>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-role">[Experiência Adicional ou Publicações Técnicas]</h3>
+                <span class="timeline-company">[Organização / Autor Técnico]</span>
+              </div>
+              <span class="timeline-period">[Período]</span>
+            </div>
+            <p class="timeline-desc">
+              Criação de tutoriais técnicos, experimentos aplicados em Python, estatística, engenharia de dados e arquiteturas de IA generativa e recuperação de informação.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Contato / Footer -->
+    <section id="contato" class="reveal">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <span class="section-eyebrow">Contato</span>
+            <h2 class="section-title" style="margin-bottom: 10px;">Vamos conversar sobre dados e IA aplicada</h2>
+            <p class="section-subtitle">
+              Aberto a oportunidades como Cientista de Dados ou Analista de Dados, projetos analíticos e colaborações técnicas. Atualize o link do LinkedIn e seu email no código antes de publicar.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <a href="https://www.linkedin.com/in/SEU-PERFIL-AQUI/" class="btn btn-primary" data-linkedin-link target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+            <a href="https://github.com/gurezende" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+            <a href="mailto:seu.email@exemplo.com" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              seu.email@exemplo.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Gustavo Rezende dos Santos — Cientista &amp; Analista de Dados</span>
+      <span class="footer-note">HTML · CSS · JS inline</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Navbar scroll state (glass blur on scroll)
+      const navbar = document.getElementById('navbar');
+      const syncNavbar = () => {
+        if (!navbar) return;
+        navbar.classList.toggle('is-scrolled', window.scrollY > 18);
+      };
+      syncNavbar();
+      window.addEventListener('scroll', syncNavbar, { passive: true });
+
+      // 2. Mobile menu toggle
+      const navToggle = document.getElementById('navToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      if (navToggle && mobileMenu) {
+        navToggle.addEventListener('click', () => {
+          const isOpen = mobileMenu.classList.toggle('is-open');
+          navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        mobileLinks.forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.remove('is-open');
+            navToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // 3. Smooth scroll for anchor links with reduced-motion respect
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+          const targetId = anchor.getAttribute('href');
+          if (!targetId || targetId === '#') return;
+          const targetEl = document.querySelector(targetId);
+          if (!targetEl) return;
+
+          e.preventDefault();
+          targetEl.scrollIntoView({
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+            block: 'start'
+          });
+        });
+      });
+
+      // 4. Section fade-in on scroll using IntersectionObserver
+      const revealEls = document.querySelectorAll('.reveal');
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: '0px
